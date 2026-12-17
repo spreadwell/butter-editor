@@ -1,3 +1,4 @@
+import { matchesDomType } from "../../util/dom-node";
 import type { Node as PMNode } from "prosemirror-model";
 import type { EditorView } from "prosemirror-view";
 import { rectFromDom } from "./geometry";
@@ -37,7 +38,7 @@ function laneKeyForContext(contextPos: number | null): SceneLaneKey {
 
 function calloutContentDom(outer: HTMLElement): HTMLElement | null {
   for (const child of Array.from(outer.children)) {
-    if (child.instanceOf(outer.ownerDocument.defaultView!.HTMLElement) &&
+    if (matchesDomType(child, outer.ownerDocument.defaultView!.HTMLElement) &&
         child.classList.contains("butter-callout-content")) {
       return child;
     }
@@ -131,7 +132,7 @@ export function collectDragScene(
     const laneBlocks: DragSceneBlock[] = [];
     for (const child of children) {
       const dom = view.nodeDOM(child.pos);
-      if (!(dom instanceof ownerWindow.HTMLElement)) continue;
+      if (!matchesDomType(dom, ownerWindow.HTMLElement)) continue;
       const key = stableBlockKey(child.node, child.pos);
       const container = isContainerNode(child.node);
       const visualSelector = mediaVisualSelector(child.node, dom);

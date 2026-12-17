@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 /**
  * Image NodeView with drag-to-resize.
  *
@@ -446,7 +447,7 @@ export function imageView(app: App, getSourcePath: () => string, validateEdit: (
       stopEvent(event) {
         const target = event.target as Node | null;
         return target === handle || handle.contains(target) ||
-          Boolean(target?.instanceOf(Element) &&
+          Boolean(isDomNode(target, "Element") &&
             target.closest(".butter-image-edit-button"));
       },
       ignoreMutation(mutation) {

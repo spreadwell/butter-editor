@@ -1,3 +1,4 @@
+import { matchesDomType } from "../util/dom-node";
 import type { Menu } from "obsidian";
 import { hideMenuSurfaceImmediately } from "./surface-motion";
 
@@ -18,8 +19,8 @@ export function dismissMenuOnScroll(
   const onScroll = (event: Event) => {
     const ownerWindow = ownerDocument.defaultView;
     const target = event.target as Node | null;
-    if (ownerWindow && target?.instanceOf(ownerWindow.Node)) {
-      const targetElement = target.instanceOf(ownerWindow.Element)
+    if (ownerWindow && matchesDomType(target, ownerWindow.Node)) {
+      const targetElement = matchesDomType(target, ownerWindow.Element)
         ? target
         : target.parentElement;
       // Obsidian mounts submenus as sibling `.menu` elements rather than

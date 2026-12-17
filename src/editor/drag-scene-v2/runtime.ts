@@ -1,3 +1,4 @@
+import { matchesDomType } from "../../util/dom-node";
 import type { Node as PMNode } from "prosemirror-model";
 import type { EditorView } from "prosemirror-view";
 import { BLOCK_ANIMATOR_SKIP_IDS } from "../block-animator";
@@ -530,7 +531,7 @@ export class DragSceneRuntime {
     const HTMLElementCtor = this.ownerWindow.HTMLElement;
     const isTransientHostMutation = (mutation: MutationRecord): boolean => {
       if (mutation.type !== "attributes" ||
-          !mutation.target.instanceOf(HTMLElementCtor)) return false;
+          !matchesDomType(mutation.target, HTMLElementCtor)) return false;
       if (mutation.attributeName !== "src" &&
           dragSceneMutationTargetIsOutOfFlowChrome(mutation.target)) return true;
       if (mutation.attributeName !== "class" || mutation.oldValue == null) return false;
@@ -547,7 +548,7 @@ export class DragSceneRuntime {
       );
       if (invalidatingMutation) {
         const target = invalidatingMutation.target;
-        const targetName = target.instanceOf(this.ownerWindow.Element)
+        const targetName = matchesDomType(target, this.ownerWindow.Element)
           ? `${target.tagName.toLowerCase()}${target.id ? `#${target.id}` : ""}`
           : target.nodeName.toLowerCase();
         const detail = invalidatingMutation.type === "attributes"
@@ -1721,7 +1722,7 @@ export class DragSceneRuntime {
         : `pos:${pos}:${node.type.name}`;
       if (!expectedKeys.has(stableKey)) return;
       const dom = this.view.nodeDOM(pos);
-      if (dom instanceof this.ownerWindow.HTMLElement) {
+      if (matchesDomType(dom, this.ownerWindow.HTMLElement)) {
         measuredDoms.set(stableKey, dom);
         const rect = rectFromDom(dom.getBoundingClientRect());
         blockRects.set(stableKey, rect);

@@ -1,3 +1,4 @@
+import { isDomNode } from "./dom-node";
 import type { EditorView } from "prosemirror-view";
 import { recordError } from "../integration/debug";
 
@@ -65,7 +66,7 @@ function eventTargetNode(target: EventTarget | null): Node | null {
   if (!target || typeof target !== "object") return null;
   const candidate = target as Node;
   const win = candidate.ownerDocument?.defaultView as DomWindow | null;
-  return win && candidate.instanceOf(win.Node) ? candidate : null;
+  return win && isDomNode(candidate, "Node") ? candidate : null;
 }
 
 type PropertyClipboardControl =
@@ -131,7 +132,7 @@ function propertyControlFromPath(
     if (!node || (node !== boundary && !boundary.contains(node))) continue;
     const win = targetWindow(node);
     if (!win) continue;
-    if (node.instanceOf(win.HTMLInputElement)) {
+    if (isDomNode(node, "HTMLInputElement")) {
       if (
         (node.type.toLowerCase() === "text" ||
           node.type.toLowerCase() === "number") &&
@@ -143,12 +144,12 @@ function propertyControlFromPath(
       }
       continue;
     }
-    if (node.instanceOf(win.HTMLTextAreaElement)) {
+    if (isDomNode(node, "HTMLTextAreaElement")) {
       if (node.isConnected && !node.disabled && !node.readOnly) return node;
       continue;
     }
     if (
-      node.instanceOf(win.HTMLElement) &&
+      isDomNode(node, "HTMLElement") &&
       node.isConnected &&
       node.classList.contains("multi-select-input") &&
       node.getAttribute("contenteditable") === "true"
@@ -174,7 +175,7 @@ export function shouldUseNativePropertyContextMenu(
     const node = eventTargetNode(candidate);
     if (!node || (node !== boundary && !boundary.contains(node))) continue;
     const win = targetWindow(node);
-    if (!win || !node.instanceOf(win.HTMLInputElement)) continue;
+    if (!win || !isDomNode(node, "HTMLInputElement")) continue;
     const type = node.type.toLowerCase();
     return (
       node.isConnected &&
@@ -201,8 +202,8 @@ export function capturePropertyClipboardTarget(
   const win = targetWindow(control);
   if (!win) return null;
   const nativeControl =
-    control.instanceOf(win.HTMLInputElement) ||
-    control.instanceOf(win.HTMLTextAreaElement)
+    isDomNode(control, "HTMLInputElement") ||
+    isDomNode(control, "HTMLTextAreaElement")
       ? control
       : null;
 
@@ -213,7 +214,7 @@ export function capturePropertyClipboardTarget(
       typeof nativeControl.selectionEnd !== "number"
     ) {
       if (
-        nativeControl.instanceOf(win.HTMLInputElement) &&
+        isDomNode(nativeControl, "HTMLInputElement") &&
         nativeControl.type.toLowerCase() === "number"
       ) {
         snapshot = { kind: "native-focus" };
@@ -249,7 +250,7 @@ export function capturePropertyClipboardTarget(
     (nativeControl
       ? !nativeControl.disabled &&
         !nativeControl.readOnly &&
-        (!nativeControl.instanceOf(win.HTMLInputElement) ||
+        (!isDomNode(nativeControl, "HTMLInputElement") ||
           nativeControl.type.toLowerCase() === "text" ||
           nativeControl.type.toLowerCase() === "number")
       : control.classList.contains("multi-select-input") &&

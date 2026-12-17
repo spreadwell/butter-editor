@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 /**
  * Butter Outline - a unified outline sidebar that works across every
  * view type Obsidian ships: Butter, Live Preview, Source, Reading.
@@ -475,7 +476,7 @@ export class ButterOutlineView extends ItemView {
         // setInterval would otherwise spam to the console once a
         // doc transitions through a transient state.
         const dom = pmView.nodeDOM(pmPos);
-        if (!(dom?.instanceOf(HTMLElement))) continue;
+        if (!(isDomNode(dom, "HTMLElement"))) continue;
         const top = dom.getBoundingClientRect().top;
         if (top <= threshold && top > bestTop) {
           bestTop = top;
@@ -667,7 +668,7 @@ export class ButterOutlineView extends ItemView {
 
       const host = scrollHost(pmView.dom);
       const headingDom = pmView.nodeDOM(h.pmPos);
-      if (host && headingDom?.instanceOf(HTMLElement)) {
+      if (host && isDomNode(headingDom, "HTMLElement")) {
         const hostRect = host.getBoundingClientRect();
         const headingRect = headingDom.getBoundingClientRect();
         // If a detached/floating toolbar is sitting INSIDE this scroll

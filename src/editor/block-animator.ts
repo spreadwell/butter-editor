@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 /**
  * Targeted real-DOM motion for structural editor commands.
  *
@@ -103,7 +104,7 @@ function structuralContentElement(
 ): HTMLElement {
   if (node.type.name !== "blockquote") return element;
   const child = element.firstElementChild;
-  return child?.instanceOf(HTMLElement) ? child : element;
+  return isDomNode(child, "HTMLElement") ? child : element;
 }
 
 function structuralPartRects(
@@ -112,7 +113,7 @@ function structuralPartRects(
 ): RectSnapshot[] {
   if (node.type.name !== "blockquote") return [];
   return Array.from(element.children)
-    .filter((child): child is HTMLElement => child.instanceOf(HTMLElement))
+    .filter((child): child is HTMLElement => isDomNode(child, "HTMLElement"))
     .map(rectOf);
 }
 
@@ -193,7 +194,7 @@ function animateStructuralContent(
 ): void {
   if (targetId !== "blockquote") return;
   const content = element.firstElementChild;
-  if (!(content?.instanceOf(HTMLElement))) return;
+  if (!(isDomNode(content, "HTMLElement"))) return;
   const newRect = rectOf(content);
   const dx = oldRect.left - newRect.left;
   const dy = oldRect.top - newRect.top;
@@ -235,7 +236,7 @@ function snapshotAffectedLane(
     const location = locations.get(id);
     if (!location) continue;
     const dom = view.nodeDOM(location.pos);
-    if (!(dom?.instanceOf(HTMLElement))) continue;
+    if (!(isDomNode(dom, "HTMLElement"))) continue;
     const rect = rectOf(dom);
     if (
       !targets.has(id) &&
@@ -268,7 +269,7 @@ function runTurnIntoAnimations(
     const location = locations.get(id);
     if (!location) continue;
     const dom = view.nodeDOM(location.pos);
-    if (!(dom?.instanceOf(HTMLElement)) || !dom.isConnected) continue;
+    if (!(isDomNode(dom, "HTMLElement")) || !dom.isConnected) continue;
     const record = targets.get(id);
     if (!record) {
       animateElement(dom, oldRect.outer, rectOf(dom), false);
@@ -295,7 +296,7 @@ function runTurnIntoAnimations(
       const replacement = siblings[firstIndex + i];
       if (!replacement) break;
       const replacementDom = view.nodeDOM(replacement.pos);
-      if (!(replacementDom?.instanceOf(HTMLElement)) || !replacementDom.isConnected) continue;
+      if (!(isDomNode(replacementDom, "HTMLElement")) || !replacementDom.isConnected) continue;
       animateElement(
         replacementDom,
         oldRect.parts[i] ?? oldRect.content,

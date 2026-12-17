@@ -1,3 +1,5 @@
+import { isDomNode } from "../util/dom-node";
+import { insertTable } from "../editor/insert-table";
 /**
  * Formatting toolbar for Butter Editor.
  * Desktop: layout-driven button row with sticky bar below properties,
@@ -685,20 +687,7 @@ export async function insertPickedAttachment(
   }
 }
 
-export function insertTable(schema: Schema, view: EditorView, rows: number, cols: number): boolean {
-  const { table, table_row, table_header, table_cell } = schema.nodes;
-  if (!table || !table_row || !table_cell) return false;
-  const headerType = table_header || table_cell;
-  const makeRow = (cellType: NodeType) => table_row.create(null,
-    Array.from({ length: cols }, () => cellType.createAndFill()!));
-  const tableNode = table.create(null, [
-    makeRow(headerType),
-    ...Array.from({ length: rows - 1 }, () => makeRow(table_cell)),
-  ]);
-  const tr = view.state.tr.replaceSelectionWith(tableNode);
-  view.dispatch(tr);
-  return tr.docChanged && view.state.doc.eq(tr.doc);
-}
+export { insertTable };
 
 export function setHeading(schema: Schema, view: EditorView, level: number) {
   if (hasTextSelection(view.state)) {
@@ -1980,7 +1969,7 @@ export function openMobileColorSheet(
     openPresetSettings: () => plugin?.openSettings?.("toolbar", "preset-colors"),
     onMount: () => {
       view.dom.blur();
-      if (activeDocument.activeElement?.instanceOf(HTMLElement)) {
+      if (isDomNode(activeDocument.activeElement, "HTMLElement")) {
         activeDocument.activeElement.blur();
       }
     },
@@ -2009,7 +1998,7 @@ export function openMobilePresetColorSheet(args: {
       if (changed && color) void args.commit(color);
     },
     onMount: () => {
-      if (activeDocument.activeElement?.instanceOf(HTMLElement)) {
+      if (isDomNode(activeDocument.activeElement, "HTMLElement")) {
         activeDocument.activeElement.blur();
       }
     },
@@ -3127,7 +3116,7 @@ function installToolbarOverflowIndicators(
   const getToolbarItems = () =>
     Array.from(scrollEl.children).filter(
       (el): el is HTMLElement =>
-        el.instanceOf(HTMLElement) &&
+        isDomNode(el, "HTMLElement") &&
         !el.classList.contains("butter-toolbar-overflow-indicator") &&
         el.offsetParent !== null,
     );

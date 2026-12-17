@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 /**
  * Click-to-spawn: clicking in the whitespace between blocks spawns an
  * ephemeral empty paragraph with the cursor in it. Typing populates
@@ -200,7 +201,7 @@ export function resolveInterBlockGap(
   };
   const visualLeft = Math.min(visualLeftOf(before), visualLeftOf(after));
   const pane = view.dom.closest(".workspace-leaf");
-  const paneLeft = pane?.instanceOf(HTMLElement)
+  const paneLeft = isDomNode(pane, "HTMLElement")
     ? pane.getBoundingClientRect().left
     : 0;
   const left = Math.max(visualLeft - HANDLE_OFFSET_LEFT, paneLeft);
@@ -711,7 +712,7 @@ export function clickToSpawnPlugin(
             (view.state.selection.node.isAtom || view.state.selection.node.isLeaf)
           ) {
             const selDom = view.nodeDOM(view.state.selection.from);
-            if (selDom?.instanceOf(HTMLElement) && selDom.contains(event.target as Node)) {
+            if (isDomNode(selDom, "HTMLElement") && selDom.contains(event.target as Node)) {
               event.preventDefault();
               return deselectSelectedLeaf(view);
             }

@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 import { setIcon } from "obsidian";
 import { Fragment, type Node as PMNode, type Schema } from "prosemirror-model";
 import { NodeSelection, type EditorState, type SelectionBookmark, type Transaction } from "prosemirror-state";
@@ -129,7 +130,7 @@ function dispatchImageMove(
   const snapshots: ScrollSnapshot[] = [];
   let element: Element | null = view.dom;
   while (element) {
-    if (element.instanceOf(HTMLElement) && (
+    if (isDomNode(element, "HTMLElement") && (
       element.scrollTop !== 0 ||
       element.scrollLeft !== 0 ||
       element.scrollHeight > element.clientHeight ||
@@ -243,9 +244,9 @@ function blockBoundaryFor(view: EditorView, clientY: number) {
 
 function inlineTargetFor(view: EditorView, clientX: number, clientY: number) {
   const hit = activeDocument.elementFromPoint(clientX, clientY);
-  if (!(hit?.instanceOf(Element)) || !view.dom.contains(hit)) return null;
+  if (!(isDomNode(hit, "Element")) || !view.dom.contains(hit)) return null;
   const textblock = hit.closest("p, h1, h2, h3, h4, h5, h6");
-  if (!(textblock?.instanceOf(HTMLElement)) || !view.dom.contains(textblock)) return null;
+  if (!(isDomNode(textblock, "HTMLElement")) || !view.dom.contains(textblock)) return null;
   const rect = textblock.getBoundingClientRect();
   if (clientY < rect.top || clientY > rect.bottom || clientX < rect.left || clientX > rect.right) return null;
   const coords = view.posAtCoords({ left: clientX, top: clientY });
@@ -328,7 +329,7 @@ export function attachImageBodyPlacementDrag(options: {
       view.dom !== source.editorDOM || !view.dom.isConnected || !image.isConnected || !view.dom.contains(image)
     ) return false;
     const nodeDOM = view.nodeDOM(source.pos);
-    return nodeDOM?.instanceOf(Element) && nodeDOM.contains(image);
+    return isDomNode(nodeDOM, "Element") && nodeDOM.contains(image);
   };
   const ownsClickIntent = () => Boolean(
     armed && pendingClick && ownsGesture(armed) &&

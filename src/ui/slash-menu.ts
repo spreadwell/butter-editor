@@ -1,3 +1,4 @@
+import { insertTable } from "../editor/insert-table";
 /**
  * Slash command menu for Butter PM. Type "/" at the start of an empty
  * block (or after whitespace) to open a block-inserter picker.
@@ -276,7 +277,7 @@ export const SLASH_ITEMS: SlashItem[] = [
     desc: "3 × 3 table",
     icon: "table",
     keywords: ["table", "grid", "rows", "columns"],
-    run: (v, s) => insertTable(v, s, 3, 3),
+    run: (v, s) => { if (insertTable(s, v, 3, 3)) v.focus(); },
   },
 
   // ── Code + math ─────────────────────────────────────────────
@@ -425,35 +426,6 @@ export const SLASH_ITEMS: SlashItem[] = [
     run: (v, s) => insertCallout(v, s, "quote"),
   },
 ];
-
-function insertTable(
-  view: EditorView,
-  schema: Schema,
-  rows: number,
-  cols: number,
-) {
-  const { table, table_row, table_header, table_cell } = schema.nodes;
-  if (!table || !table_row) return;
-
-  // Cells use `inline*` content (configured in schema.ts:tableNodes).
-  // Passing a `paragraph` (block) made `createAndFill` reject and return
-  // null, which the `!` masked - crash deferred to `Fragment.fromArray`.
-  // Empty content auto-fills correctly for `inline*`.
-  const makeCell = (Cell: typeof table_cell) => Cell.createAndFill()!;
-  const headerCells = Array.from({ length: cols }, () =>
-    makeCell(table_header),
-  );
-  const headerRow = table_row.create(null, headerCells);
-
-  const bodyRows = Array.from({ length: rows - 1 }, () => {
-    const cells = Array.from({ length: cols }, () => makeCell(table_cell));
-    return table_row.create(null, cells);
-  });
-
-  const node = table.create(null, [headerRow, ...bodyRows]);
-  view.dispatch(view.state.tr.replaceSelectionWith(node).scrollIntoView());
-  view.focus();
-}
 
 /** Insert a single flat list_item with the given `kind`. The toolbar
  *  and slash menu both call this. */

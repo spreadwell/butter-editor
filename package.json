@@ -1,6 +1,6 @@
 {
   "name": "butter-editor",
-  "version": "0.14.1",
+  "version": "0.14.2",
   "description": "Butter Editor — WYSIWYG editing mode for Obsidian (ProseMirror + markdown-it, custom bridge)",
   "main": "main.js",
   "license": "UNLICENSED",
@@ -28,7 +28,7 @@
     "@types/canvas-confetti": "^1.9.0",
     "@types/markdown-it": "^14.1.2",
     "esbuild": "^0.28.1",
-    "obsidian": "1.14.4",
+    "obsidian": "1.16.0",
     "typescript": "^5.0.0"
   },
   "overrides": {

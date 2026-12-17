@@ -1,3 +1,4 @@
+import { matchesDomType } from "../util/dom-node";
 export interface BlockSelectionBounds {
   top: number;
   bottom: number;
@@ -30,7 +31,7 @@ export function standaloneImageVisual(
   if (dom.tagName !== "P") return null;
 
   const imageHosts = Array.from(dom.children).filter((child): child is HTMLElement =>
-    child.instanceOf(ownerWindow.HTMLElement) &&
+    matchesDomType(child, ownerWindow.HTMLElement) &&
     (
       child.classList.contains("butter-image") ||
       child.classList.contains("butter-obsidian-embed-inline")
@@ -42,7 +43,7 @@ export function standaloneImageVisual(
   const hasOtherContent = Array.from(dom.childNodes).some((child) => {
     if (child === imageHost || isWhitespaceOnlyText(child)) return false;
     return !(
-      child.instanceOf(ownerWindow.HTMLElement) &&
+      matchesDomType(child, ownerWindow.HTMLElement) &&
       child.classList.contains("ProseMirror-trailingBreak")
     );
   });

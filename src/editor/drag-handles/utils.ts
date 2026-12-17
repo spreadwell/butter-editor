@@ -1,3 +1,4 @@
+import { isDomNode } from "../../util/dom-node";
 import type { Node as PMNode } from "prosemirror-model";
 import type { EditorView } from "prosemirror-view";
 import { HANDLE_HEIGHT, HANDLE_OFFSET_TOP } from "./constants";
@@ -79,7 +80,7 @@ export function collectSiblings(
   parent.forEach((child, offset) => {
     const pos = basePos + offset;
     const dom = view.nodeDOM(pos);
-    if (!(dom?.instanceOf(HTMLElement))) return;
+    if (!(isDomNode(dom, "HTMLElement"))) return;
     const rect = dom.getBoundingClientRect();
     if (rect.height <= 0) return;
     siblings.push({
@@ -113,7 +114,7 @@ export function findContainerContext(
       }
       if (isContainer(child)) {
         const dom = view.nodeDOM(pos);
-        if (dom?.instanceOf(HTMLElement)) {
+        if (isDomNode(dom, "HTMLElement")) {
           const rect = dom.getBoundingClientRect();
           if (
             clientX >= rect.left && clientX <= rect.right &&
@@ -226,7 +227,7 @@ export function findBlockUnderPointer(
       const pos = resolved.before(1);
       const node = view.state.doc.nodeAt(pos);
       const dom = view.nodeDOM(pos);
-      if (node && dom?.instanceOf(HTMLElement)) {
+      if (node && isDomNode(dom, "HTMLElement")) {
         topHit = { pos, node, dom, rect: dom.getBoundingClientRect(), context: null };
       }
     }

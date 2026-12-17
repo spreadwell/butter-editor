@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 /**
  * Multi-block selection state - a Set of top-level block positions
  * that are "additionally selected" alongside (or independent of) PM's
@@ -783,7 +784,7 @@ export function multiBlockSelectPlugin(
         let skipNodeSelClear = false;
         if (hasNodeSel) {
           const selDom = editorView.nodeDOM(pmSel.from);
-          if (selDom?.instanceOf(HTMLElement) && selDom.contains(target)) {
+          if (isDomNode(selDom, "HTMLElement") && selDom.contains(target)) {
             skipNodeSelClear = true;
           }
         }

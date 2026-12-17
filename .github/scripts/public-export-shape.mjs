@@ -123,7 +123,7 @@ const PUBLIC_PACKAGE_KEYS = [
 // Exact private overrides for lint tooling that is not a public dependency.
 // The exporter drops them; any other override still reaches the public check.
 const PRIVATE_TOOLING_OVERRIDES = new Map([
-  ["minimatch@>=7.0.0 <11.0.1", "11.0.5"],
+  ["minimatch@>=7.0.0 <11.0.1", "11.0.13"],
 ]);
 const REGISTRY_PACKAGE_NAME = /^(?:@[a-z0-9][a-z0-9._~-]*\/)?[a-z0-9][a-z0-9._~-]*$/u;
 const REGISTRY_SEMVER = /^(?:\^|~)?(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?(?:\+[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?$/u;

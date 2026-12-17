@@ -30,6 +30,20 @@ export interface WhatsNewState {
 
 export const WHATS_NEW_RELEASES: readonly WhatsNewRelease[] = [
   {
+    version: "0.14.2",
+    headline: "New notes, footnotes and tables",
+    summary: "Butter Editor 0.14.2 fixes missed keystrokes when you name a note and press Enter to start writing.",
+    demos: [],
+    improvements: [
+      "Click a footnote to edit its text. Press Enter to save or Escape to cancel.",
+    ],
+    fixed: [
+      "Undo works after saving edits to a paragraph with a block ID.",
+      "Links to headings jump to the right section. Switching notes no longer carries over the scroll position.",
+      "New tables start in the first cell. The status bar no longer covers the cursor as you move between cells.",
+    ],
+  },
+  {
     version: "0.14.1",
     headline: "Typing, drag and speed fixes",
     summary: "Butter Editor 0.14.1 lets you choose what Enter does, makes Tab type a tab, and fixes dragging, heading folds, and speed in long notes.",

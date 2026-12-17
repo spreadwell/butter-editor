@@ -1,3 +1,4 @@
+import { matchesDomType } from "../../util/dom-node";
 import type { Node as PMNode } from "prosemirror-model";
 import type { EditorView } from "prosemirror-view";
 import { tv } from "../../i18n";
@@ -757,7 +758,7 @@ export class DragScenePresentation {
   ownsMutation(mutation: MutationRecord): boolean {
     const HTMLElementCtor = this.overlay.ownerDocument.defaultView?.HTMLElement;
     if (mutation.type === "attributes" && HTMLElementCtor &&
-        mutation.target.instanceOf(HTMLElementCtor)) {
+        matchesDomType(mutation.target, HTMLElementCtor)) {
       if (!this.allManagedDoms.has(mutation.target)) return false;
       return mutation.attributeName === "style" || mutation.attributeName === "class";
     }
@@ -864,7 +865,7 @@ export class DragScenePresentation {
     const HTMLElementConstructor = this.ghost.ownerDocument.defaultView?.HTMLElement;
     const committedPiece = Array.from(this.ghost.children).find(
       (child): child is HTMLElement => HTMLElementConstructor != null &&
-        child.instanceOf(HTMLElementConstructor) &&
+        matchesDomType(child, HTMLElementConstructor) &&
         child.classList.contains("butter-drag-scene-ghost-piece"),
     );
     const committedContent = committedPiece?.querySelector<HTMLElement>(
@@ -1090,7 +1091,7 @@ export class DragScenePresentation {
       const key = stableBlockKey(node, pos);
       if (!expected.has(key)) return;
       const dom = view.nodeDOM(pos);
-      if (dom instanceof view.dom.ownerDocument.defaultView!.HTMLElement) next.set(key, dom);
+      if (matchesDomType(dom, view.dom.ownerDocument.defaultView!.HTMLElement)) next.set(key, dom);
     });
     if (next.size !== expected.size) {
       throw new Error(`Committed live scene resolved ${next.size}/${expected.size} blocks`);

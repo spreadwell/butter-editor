@@ -1,5 +1,11 @@
 // Release-discovery copy, grouped here so every supported locale stays in lockstep.
 export const recentDe = {
+  "New notes, footnotes and tables": "Neue Notizen, Fußnoten und Tabellen",
+  "Butter Editor 0.14.2 fixes missed keystrokes when you name a note and press Enter to start writing.": "Butter Editor 0.14.2 erfasst Ihre Eingaben jetzt auch beim Benennen einer Notiz und beim Weiterschreiben nach der Eingabetaste.",
+  "Click a footnote to edit its text. Press Enter to save or Escape to cancel.": "Klicken Sie auf eine Fußnote, um den Text zu bearbeiten. Mit der Eingabetaste speichern Sie, mit Esc brechen Sie ab.",
+  "Undo works after saving edits to a paragraph with a block ID.": "Änderungen an einem Absatz mit Block-ID lassen sich auch nach dem Speichern rückgängig machen.",
+  "Links to headings jump to the right section. Switching notes no longer carries over the scroll position.": "Links zu Überschriften führen zum richtigen Abschnitt. Beim Wechsel der Notiz wird die Bildlaufposition nicht mehr übernommen.",
+  "New tables start in the first cell. The status bar no longer covers the cursor as you move between cells.": "In neuen Tabellen beginnen Sie in der ersten Zelle. Beim Wechsel zwischen Zellen verdeckt die Statusleiste den Cursor nicht mehr.",
   "Typing, drag and speed fixes": "Korrekturen für Tippen, Ziehen und Geschwindigkeit",
   "Butter Editor 0.14.1 lets you choose what Enter does, makes Tab type a tab, and fixes dragging, heading folds, and speed in long notes.": "Mit Butter Editor 0.14.1 legen Sie fest, was die Eingabetaste bewirkt. Die Tabulatortaste fügt einen Tabulator ein, und Ziehen, das Einklappen von Überschriften sowie die Geschwindigkeit in langen Notizen wurden korrigiert.",
   "Choose whether Enter starts a new paragraph or a new line, under Formatting in Editor settings.": "Legen Sie unter „Formatierung“ in den Editor-Einstellungen fest, ob die Eingabetaste einen neuen Absatz oder eine neue Zeile beginnt.",
@@ -152,6 +158,12 @@ export const recentDe = {
 } as const;
 
 export const recentEs = {
+  "New notes, footnotes and tables": "Notas nuevas, notas al pie y tablas",
+  "Butter Editor 0.14.2 fixes missed keystrokes when you name a note and press Enter to start writing.": "Butter Editor 0.14.2 ya no pierde pulsaciones al poner nombre a una nota y pulsar Intro para empezar a escribir.",
+  "Click a footnote to edit its text. Press Enter to save or Escape to cancel.": "Haz clic en una nota al pie para editar el texto. Pulsa Intro para guardar o Esc para cancelar.",
+  "Undo works after saving edits to a paragraph with a block ID.": "Puedes deshacer los cambios en un párrafo con ID de bloque incluso después de guardar.",
+  "Links to headings jump to the right section. Switching notes no longer carries over the scroll position.": "Los enlaces a encabezados llevan a la sección correcta. Al cambiar de nota ya no se conserva la posición de desplazamiento de la anterior.",
+  "New tables start in the first cell. The status bar no longer covers the cursor as you move between cells.": "En las tablas nuevas empiezas en la primera celda. La barra de estado ya no tapa el cursor al pasar de una celda a otra.",
   "Typing, drag and speed fixes": "Correcciones de escritura, arrastre y velocidad",
   "Butter Editor 0.14.1 lets you choose what Enter does, makes Tab type a tab, and fixes dragging, heading folds, and speed in long notes.": "Butter Editor 0.14.1 te permite elegir qué hace Enter, hace que Tab escriba una tabulación y corrige el arrastre, el plegado de encabezados y la velocidad en notas largas.",
   "Choose whether Enter starts a new paragraph or a new line, under Formatting in Editor settings.": "Elige si Enter inicia un párrafo nuevo o una línea nueva, en Formato dentro de los ajustes del Editor.",
@@ -304,6 +316,12 @@ export const recentEs = {
 } as const;
 
 export const recentFr = {
+  "New notes, footnotes and tables": "Nouvelles notes, notes de bas de page et tableaux",
+  "Butter Editor 0.14.2 fixes missed keystrokes when you name a note and press Enter to start writing.": "Butter Editor 0.14.2 ne perd plus de frappes lorsque vous nommez une note et appuyez sur Entrée pour commencer à écrire.",
+  "Click a footnote to edit its text. Press Enter to save or Escape to cancel.": "Cliquez sur une note de bas de page pour en modifier le texte. Appuyez sur Entrée pour enregistrer ou sur Échap pour annuler.",
+  "Undo works after saving edits to a paragraph with a block ID.": "Vous pouvez annuler les modifications d’un paragraphe avec un identifiant de bloc même après l’enregistrement.",
+  "Links to headings jump to the right section. Switching notes no longer carries over the scroll position.": "Les liens vers les titres mènent à la bonne section. Quand vous changez de note, la position de défilement de la note précédente ne se reporte plus sur la nouvelle.",
+  "New tables start in the first cell. The status bar no longer covers the cursor as you move between cells.": "Dans un nouveau tableau, la saisie commence dans la première cellule. La barre d’état ne masque plus le curseur quand vous changez de cellule.",
   "Typing, drag and speed fixes": "Corrections pour la saisie, le glissement et la vitesse",
   "Butter Editor 0.14.1 lets you choose what Enter does, makes Tab type a tab, and fixes dragging, heading folds, and speed in long notes.": "Butter Editor 0.14.1 vous laisse choisir l’effet de la touche Entrée, fait en sorte que Tab insère une tabulation et corrige le glissement, le repli des titres et la vitesse dans les longues notes.",
   "Choose whether Enter starts a new paragraph or a new line, under Formatting in Editor settings.": "Choisissez si Entrée commence un nouveau paragraphe ou une nouvelle ligne, sous Formatage dans les réglages de l’Éditeur.",
@@ -456,6 +474,12 @@ export const recentFr = {
 } as const;
 
 export const recentJa = {
+  "New notes, footnotes and tables": "新規ノート、脚注、表の改善",
+  "Butter Editor 0.14.2 fixes missed keystrokes when you name a note and press Enter to start writing.": "Butter Editor 0.14.2 では、ノート名を入力して Enter キーで本文を書き始めるときに、キー入力が反映されない問題を修正しました。",
+  "Click a footnote to edit its text. Press Enter to save or Escape to cancel.": "脚注をクリックすると文章を編集できます。Enter キーで保存、Esc キーでキャンセルします。",
+  "Undo works after saving edits to a paragraph with a block ID.": "ブロック ID のある段落を編集した場合も、保存後に変更を取り消せます。",
+  "Links to headings jump to the right section. Switching notes no longer carries over the scroll position.": "見出しへのリンクで正しいセクションに移動します。ノートを切り替えたときに前のノートのスクロール位置を引き継がなくなりました。",
+  "New tables start in the first cell. The status bar no longer covers the cursor as you move between cells.": "新しい表では最初のセルから入力できます。セル間を移動するときにステータスバーがカーソルを隠さなくなりました。",
   "Typing, drag and speed fixes": "入力、ドラッグ、速度の修正",
   "Butter Editor 0.14.1 lets you choose what Enter does, makes Tab type a tab, and fixes dragging, heading folds, and speed in long notes.": "Butter Editor 0.14.1 では、Enter キーの動作を選べるようになり、Tab キーでタブを入力できます。ドラッグ、見出しの折りたたみ、長いノートでの速度も修正しました。",
   "Choose whether Enter starts a new paragraph or a new line, under Formatting in Editor settings.": "エディタ設定の「書式設定」で、Enter キーで新しい段落を始めるか改行するかを選べます。",
@@ -608,6 +632,12 @@ export const recentJa = {
 } as const;
 
 export const recentKo = {
+  "New notes, footnotes and tables": "새 노트, 각주 및 표 개선",
+  "Butter Editor 0.14.2 fixes missed keystrokes when you name a note and press Enter to start writing.": "Butter Editor 0.14.2에서는 노트 이름을 입력하고 Enter 키를 눌러 본문을 쓰기 시작할 때 키 입력이 누락되는 문제를 해결했습니다.",
+  "Click a footnote to edit its text. Press Enter to save or Escape to cancel.": "각주를 클릭해 내용을 편집하세요. Enter 키로 저장하거나 Esc 키로 취소할 수 있습니다.",
+  "Undo works after saving edits to a paragraph with a block ID.": "블록 ID가 있는 문단을 수정하고 저장한 뒤에도 변경 사항을 실행 취소할 수 있습니다.",
+  "Links to headings jump to the right section. Switching notes no longer carries over the scroll position.": "제목 링크를 클릭하면 올바른 섹션으로 이동합니다. 노트를 전환할 때 이전 노트의 스크롤 위치가 이어지지 않습니다.",
+  "New tables start in the first cell. The status bar no longer covers the cursor as you move between cells.": "새 표에서는 첫 번째 셀부터 입력합니다. 셀 사이를 이동할 때 상태 표시줄이 커서를 가리지 않습니다.",
   "Typing, drag and speed fixes": "입력, 드래그, 속도 수정",
   "Butter Editor 0.14.1 lets you choose what Enter does, makes Tab type a tab, and fixes dragging, heading folds, and speed in long notes.": "Butter Editor 0.14.1에서는 Enter 키의 동작을 선택할 수 있고, Tab 키로 탭을 입력할 수 있습니다. 드래그, 제목 접기, 긴 노트에서의 속도도 수정했습니다.",
   "Choose whether Enter starts a new paragraph or a new line, under Formatting in Editor settings.": "편집기 설정의 서식 지정에서 Enter 키가 새 문단을 시작할지 줄바꿈을 할지 선택할 수 있습니다.",
@@ -760,6 +790,12 @@ export const recentKo = {
 } as const;
 
 export const recentPt = {
+  "New notes, footnotes and tables": "Novas notas, notas de rodapé e tabelas",
+  "Butter Editor 0.14.2 fixes missed keystrokes when you name a note and press Enter to start writing.": "O Butter Editor 0.14.2 deixou de ignorar teclas ao dar um nome a uma nota e premir Enter para começar a escrever.",
+  "Click a footnote to edit its text. Press Enter to save or Escape to cancel.": "Clique numa nota de rodapé para editar o texto. Prima Enter para guardar ou Esc para cancelar.",
+  "Undo works after saving edits to a paragraph with a block ID.": "Pode anular as alterações a um parágrafo com ID de bloco mesmo depois de guardar.",
+  "Links to headings jump to the right section. Switching notes no longer carries over the scroll position.": "As ligações para títulos levam à secção correta. Ao mudar de nota, a posição de deslocamento da nota anterior já não é mantida.",
+  "New tables start in the first cell. The status bar no longer covers the cursor as you move between cells.": "Nas tabelas novas, a escrita começa na primeira célula. A barra de estado já não tapa o cursor ao mudar de célula.",
   "Typing, drag and speed fixes": "Correções de escrita, arrasto e velocidade",
   "Butter Editor 0.14.1 lets you choose what Enter does, makes Tab type a tab, and fixes dragging, heading folds, and speed in long notes.": "O Butter Editor 0.14.1 permite escolher o que a tecla Enter faz, faz com que Tab escreva uma tabulação e corrige o arrasto, o recolher de títulos e a velocidade em notas longas.",
   "Choose whether Enter starts a new paragraph or a new line, under Formatting in Editor settings.": "Escolha se Enter inicia um novo parágrafo ou uma nova linha, em Formatação nas definições do Editor.",
@@ -912,6 +948,12 @@ export const recentPt = {
 } as const;
 
 export const recentPtBR = {
+  "New notes, footnotes and tables": "Novas notas, notas de rodapé e tabelas",
+  "Butter Editor 0.14.2 fixes missed keystrokes when you name a note and press Enter to start writing.": "O Butter Editor 0.14.2 corrigiu a perda de teclas digitadas ao nomear uma nota e pressionar Enter para começar a escrever.",
+  "Click a footnote to edit its text. Press Enter to save or Escape to cancel.": "Clique em uma nota de rodapé para editar o texto. Pressione Enter para salvar ou Esc para cancelar.",
+  "Undo works after saving edits to a paragraph with a block ID.": "Você pode desfazer alterações em um parágrafo com ID de bloco mesmo depois de salvar.",
+  "Links to headings jump to the right section. Switching notes no longer carries over the scroll position.": "Os links para títulos levam à seção correta. Ao trocar de nota, a posição de rolagem da nota anterior não é mais mantida.",
+  "New tables start in the first cell. The status bar no longer covers the cursor as you move between cells.": "Nas tabelas novas, a digitação começa na primeira célula. A barra de status não cobre mais o cursor ao mudar de célula.",
   "Typing, drag and speed fixes": "Correções de digitação, arrasto e velocidade",
   "Butter Editor 0.14.1 lets you choose what Enter does, makes Tab type a tab, and fixes dragging, heading folds, and speed in long notes.": "O Butter Editor 0.14.1 permite escolher o que a tecla Enter faz, faz com que Tab digite uma tabulação e corrige o arrasto, o recolhimento de títulos e a velocidade em notas longas.",
   "Choose whether Enter starts a new paragraph or a new line, under Formatting in Editor settings.": "Escolha se Enter inicia um novo parágrafo ou uma nova linha, em Formatação nas configurações do Editor.",
@@ -1064,6 +1106,12 @@ export const recentPtBR = {
 } as const;
 
 export const recentRu = {
+  "New notes, footnotes and tables": "Новые заметки, сноски и таблицы",
+  "Butter Editor 0.14.2 fixes missed keystrokes when you name a note and press Enter to start writing.": "В Butter Editor 0.14.2 больше не пропадают символы при вводе названия заметки и переходе к тексту клавишей Enter.",
+  "Click a footnote to edit its text. Press Enter to save or Escape to cancel.": "Нажмите на сноску, чтобы изменить её текст. Нажмите Enter для сохранения или Esc для отмены.",
+  "Undo works after saving edits to a paragraph with a block ID.": "Изменения в абзаце с идентификатором блока можно отменить даже после сохранения.",
+  "Links to headings jump to the right section. Switching notes no longer carries over the scroll position.": "Ссылки на заголовки ведут к нужному разделу. При смене заметки позиция прокрутки предыдущей заметки больше не переносится.",
+  "New tables start in the first cell. The status bar no longer covers the cursor as you move between cells.": "В новой таблице ввод начинается с первой ячейки. При переходе между ячейками строка состояния больше не закрывает курсор.",
   "Typing, drag and speed fixes": "Исправления ввода, перетаскивания и скорости",
   "Butter Editor 0.14.1 lets you choose what Enter does, makes Tab type a tab, and fixes dragging, heading folds, and speed in long notes.": "В Butter Editor 0.14.1 можно выбрать, что делает клавиша Enter, клавиша Tab вводит табуляцию, а перетаскивание, сворачивание заголовков и скорость в длинных заметках исправлены.",
   "Choose whether Enter starts a new paragraph or a new line, under Formatting in Editor settings.": "Выберите, начинает ли Enter новый абзац или новую строку, в разделе «Форматирование» настроек редактора.",
@@ -1216,6 +1264,12 @@ export const recentRu = {
 } as const;
 
 export const recentZhCN = {
+  "New notes, footnotes and tables": "新建笔记、脚注和表格",
+  "Butter Editor 0.14.2 fixes missed keystrokes when you name a note and press Enter to start writing.": "Butter Editor 0.14.2 修复了输入笔记名称并按 Enter 键开始撰写正文时漏掉按键的问题。",
+  "Click a footnote to edit its text. Press Enter to save or Escape to cancel.": "点击脚注即可编辑文字。按 Enter 键保存，按 Esc 键取消。",
+  "Undo works after saving edits to a paragraph with a block ID.": "修改带有块 ID 的段落后，即使已保存也能撤销更改。",
+  "Links to headings jump to the right section. Switching notes no longer carries over the scroll position.": "标题链接会跳转到正确的章节。切换笔记时不再沿用上一篇笔记的滚动位置。",
+  "New tables start in the first cell. The status bar no longer covers the cursor as you move between cells.": "新建表格后，输入从第一个单元格开始。在单元格之间移动时，状态栏不再遮挡光标。",
   "Typing, drag and speed fixes": "输入、拖动和速度修复",
   "Butter Editor 0.14.1 lets you choose what Enter does, makes Tab type a tab, and fixes dragging, heading folds, and speed in long notes.": "Butter Editor 0.14.1 让你可以选择 Enter 键的作用，让 Tab 键输入制表符，并修复了拖动、标题折叠和长笔记中的速度问题。",
   "Choose whether Enter starts a new paragraph or a new line, under Formatting in Editor settings.": "在编辑器设置的“格式”中，选择 Enter 键是开始新段落还是换行。",
@@ -1368,6 +1422,12 @@ export const recentZhCN = {
 } as const;
 
 export const recentZhTW = {
+  "New notes, footnotes and tables": "新增筆記、註腳和表格",
+  "Butter Editor 0.14.2 fixes missed keystrokes when you name a note and press Enter to start writing.": "Butter Editor 0.14.2 修正了輸入筆記名稱並按 Enter 鍵開始撰寫內文時，部分按鍵沒有反應的問題。",
+  "Click a footnote to edit its text. Press Enter to save or Escape to cancel.": "按一下註腳即可編輯文字。按 Enter 鍵儲存，按 Esc 鍵取消。",
+  "Undo works after saving edits to a paragraph with a block ID.": "修改含有區塊 ID 的段落後，即使已儲存也能復原變更。",
+  "Links to headings jump to the right section. Switching notes no longer carries over the scroll position.": "標題連結會跳至正確的章節。切換筆記時，不再沿用上一篇筆記的捲動位置。",
+  "New tables start in the first cell. The status bar no longer covers the cursor as you move between cells.": "新增表格後會從第一個儲存格開始輸入。在儲存格之間移動時，狀態列不再遮住游標。",
   "Typing, drag and speed fixes": "輸入、拖曳與速度修正",
   "Butter Editor 0.14.1 lets you choose what Enter does, makes Tab type a tab, and fixes dragging, heading folds, and speed in long notes.": "Butter Editor 0.14.1 讓你可以選擇 Enter 鍵的作用，讓 Tab 鍵輸入定位字元，並修正了拖曳、標題摺疊與長筆記中的速度問題。",
   "Choose whether Enter starts a new paragraph or a new line, under Formatting in Editor settings.": "在編輯器設定的「格式」中，選擇 Enter 鍵是開始新段落還是換行。",

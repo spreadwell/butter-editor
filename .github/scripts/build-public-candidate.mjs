@@ -818,7 +818,7 @@ function parseTrustedJson(bytes, label) {
 
 // The frozen private source may also pin eslint's minimatch. The public
 // exporter drops this exact override, so public packages stay moment-only.
-const PRIVATE_SOURCE_TOOLING_OVERRIDE = Object.freeze(["minimatch@>=7.0.0 <11.0.1", "11.0.5"]);
+const PRIVATE_SOURCE_TOOLING_OVERRIDE = Object.freeze(["minimatch@>=7.0.0 <11.0.1", "11.0.13"]);
 
 export function validateTrustedPackageForInstall(packageBytes, lockBytes, { privateSource = false } = {}) {
   const packageJson = parseTrustedJson(packageBytes, "Trusted package.json");

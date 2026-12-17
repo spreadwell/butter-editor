@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 import {
   TextFileView,
   Component,
@@ -8,6 +9,7 @@ import {
   Notice,
   Platform,
   WorkspaceLeaf,
+  resolveSubpath,
   parseYaml,
   stringifyYaml,
   type TFile,
@@ -67,7 +69,7 @@ import { commentOnlyParagraphPlugin } from "../editor/comment-only-paragraph";
 import { listNumberingPlugin } from "../editor/list-numbering";
 import { firstVisibleBlockPlugin } from "../editor/first-visible-block";
 import { stageBlockEntrance, type BlockEntrance } from "../editor/entrance-animation";
-import { headingFoldPlugin } from "../editor/heading-folding";
+import { headingFoldPlugin, revealHeadingPosition } from "../editor/heading-folding";
 import { selectionOverlayPlugin } from "../editor/selection-overlay";
 import { multiBlockSelectPlugin } from "../editor/multi-block-select";
 import {
@@ -244,6 +246,13 @@ function normalizeSourceLineEndings(value: string): string {
   return value.replace(/\r\n?|\n/g, "\n");
 }
 
+function blockTextEnd(parent: PMNode): number | null {
+  if (!parent.isTextblock || parent.lastChild?.type.name !== "block_id") return null;
+  const before = parent.content.size - parent.lastChild.nodeSize;
+  const text = parent.maybeChild(parent.childCount - 2)?.text;
+  return text && /[ \t]$/.test(text) ? before - 1 : before;
+}
+
 export class ButterEditorView extends TextFileView {
   private pmView: EditorView | null = null;
   private nodeViewManager: NodeViewManager | null = null;
@@ -319,7 +328,7 @@ export class ButterEditorView extends TextFileView {
     suppressNativeMobileToolbar();
     this.pmView?.dom.blur();
     const active = activeDocument.activeElement;
-    if (active?.instanceOf(HTMLElement)) active.blur();
+    if (isDomNode(active, "HTMLElement")) active.blur();
   }
 
   private clearMobileKeyboardDismissal(): void {
@@ -594,7 +603,7 @@ export class ButterEditorView extends TextFileView {
 
     const focusIsInEditorOrToolbar = (): boolean => {
       const active = editorDocument.activeElement;
-      if (!(active?.instanceOf(Element))) return false;
+      if (!isDomNode(active, "Element")) return false;
       // Toolbar-button taps briefly steal focus from the editor;
       // treat focus-on-toolbar as "still editing" so the bar
       // doesn't self-hide on tap.
@@ -607,7 +616,7 @@ export class ButterEditorView extends TextFileView {
       toolbarDom.classList.toggle("butter-mobile-toolbar-owner", isActiveView());
       const focused = focusIsInEditorOrToolbar();
       const active = editorDocument.activeElement;
-      const otherInputFocused = active?.instanceOf(Element) && !focused
+      const otherInputFocused = isDomNode(active, "Element") && !focused
         && active.matches("input, textarea, [contenteditable=true]");
       const isAndroid = Boolean(
         (Platform as { isAndroidApp?: boolean }).isAndroidApp,
@@ -655,7 +664,7 @@ export class ButterEditorView extends TextFileView {
           setEditable(false);
           this.pmView?.dom.blur();
           const active = editorDocument.activeElement;
-          if (active?.instanceOf(HTMLElement) && focusIsInEditorOrToolbar()) active.blur();
+          if (isDomNode(active, "HTMLElement") && focusIsInEditorOrToolbar()) active.blur();
           suppressNativeMobileToolbar();
           schedule();
           return;
@@ -1125,7 +1134,7 @@ export class ButterEditorView extends TextFileView {
         range.end < range.start
       ) return true;
       const dom = this.pmView?.nodeDOM(pos);
-      if (!(dom?.instanceOf(HTMLElement))) return true;
+      if (!(isDomNode(dom, "HTMLElement"))) return true;
       const rect = dom.getBoundingClientRect();
       if (rect.height <= 0 || rect.bottom < hostRect.top || rect.top > hostRect.bottom) {
         return true;
@@ -1257,7 +1266,7 @@ export class ButterEditorView extends TextFileView {
         typeof range.end !== "number"
       ) return true;
       const dom = this.pmView?.nodeDOM(pos);
-      if (!(dom?.instanceOf(HTMLElement))) return true;
+      if (!(isDomNode(dom, "HTMLElement"))) return true;
       const rect = dom.getBoundingClientRect();
       if (rect.height <= 0) return true;
       const span = Math.max(0, range.end - range.start);
@@ -2341,10 +2350,40 @@ export class ButterEditorView extends TextFileView {
         });
       }
     });
+    // Obsidian can select the pane header after focusing our inline title.
+    // Repair only an escaped selection, never a user's caret in the title.
+    const repairTitleSelection = () => {
+      const doc = inlineTitle.ownerDocument;
+      const selection = doc.getSelection();
+      if (doc.activeElement === inlineTitle && selection && !inlineTitle.contains(selection.anchorNode)) {
+        selection.selectAllChildren(inlineTitle);
+      }
+    };
+    const onHeaderSelection = () => {
+      const anchor = inlineTitle.ownerDocument.getSelection()?.anchorNode;
+      const element = anchor?.nodeType === Node.TEXT_NODE ? anchor.parentElement : anchor as Element | null;
+      if (element?.closest?.(".view-header-title")) repairTitleSelection();
+    };
+    inlineTitle.addEventListener("focus", () => {
+      inlineTitle.ownerDocument.addEventListener("selectionchange", onHeaderSelection);
+    });
+    inlineTitle.addEventListener("blur", () => {
+      inlineTitle.ownerDocument.removeEventListener("selectionchange", onHeaderSelection);
+    });
+    this.register(() => inlineTitle.ownerDocument.removeEventListener("selectionchange", onHeaderSelection));
+    inlineTitle.addEventListener("beforeinput", repairTitleSelection);
     inlineTitle.addEventListener("keydown", (e) => {
+      if (e.isComposing) return;
+      repairTitleSelection();
       if (e.key === "Enter") {
         e.preventDefault();
+        e.stopPropagation();
         inlineTitle.blur();
+        const view = this.pmView;
+        if (view && view.editable) {
+          view.dispatch(view.state.tr.setSelection(Selection.atStart(view.state.doc)).scrollIntoView());
+          view.focus();
+        }
       }
     });
     this.inlineTitleEl = inlineTitle;
@@ -2858,6 +2897,30 @@ export class ButterEditorView extends TextFileView {
     const pmView = new EditorView(editorRoot, {
       state,
       editable: () => this.isEditable(),
+      // Desktop's floating status bar overlays the bottom of the scrollport.
+      scrollThreshold: { top: 0, left: 0, right: 0, bottom: Platform.isMobile ? 0 : 36 },
+      scrollMargin: { top: 5, left: 5, right: 5, bottom: Platform.isMobile ? 5 : 48 },
+      handleKeyDown(view, event) {
+        if (event.key !== "End" || event.shiftKey || event.altKey || event.metaKey || event.ctrlKey ||
+            !view.state.selection.empty) return false;
+        const { $head } = view.state.selection;
+        const end = blockTextEnd($head.parent);
+        if (end == null || !view.endOfTextblock("down")) return false;
+        const pos = $head.start() + end;
+        view.dispatch(view.state.tr.setSelection(Selection.near(view.state.doc.resolve(pos))).scrollIntoView());
+        return true;
+      },
+      handleTextInput(view, from, to, text) {
+        // A mouse click or Ctrl+End may also land after a trailing ID.
+        if (from !== to) return false;
+        const pos = view.state.doc.resolve(from);
+        const end = blockTextEnd(pos.parent);
+        if (end == null || pos.parentOffset <= end) return false;
+        const start = pos.start() + end;
+        const tr = view.state.tr.insertText(text, start, start);
+        view.dispatch(tr.setSelection(Selection.near(tr.doc.resolve(start + text.length))).scrollIntoView());
+        return true;
+      },
       // Identify the contenteditable region to assistive tech.
       // role=textbox + aria-multiline distinguishes it from a one-
       // line input; aria-labelledby supplies the required accessible
@@ -4284,15 +4347,13 @@ export class ButterEditorView extends TextFileView {
       this.inlineTitleEl.textContent = this.file.basename;
       if (clear) (this.leaf as unknown as { updateHeader?: () => void }).updateHeader?.();
       if (clear && !body.trim()) {
-        window.requestAnimationFrame(() => {
-          const el = this.inlineTitleEl;
-          if (!el) return;
+        const file = this.file;
+        const el = this.inlineTitleEl;
+        el.ownerDocument.win.requestAnimationFrame(() => {
+          if (this.file !== file || !el.isConnected || this.app.workspace.getActiveViewOfType(ButterEditorView) !== this ||
+              this.pmView?.hasFocus() || el.ownerDocument.activeElement === el) return;
           el.focus();
-          const range = activeDocument.createRange();
-          range.selectNodeContents(el);
-          const sel = window.getSelection();
-          sel?.removeAllRanges();
-          sel?.addRange(range);
+          el.ownerDocument.getSelection()?.selectAllChildren(el);
         });
       }
     }
@@ -4354,6 +4415,9 @@ export class ButterEditorView extends TextFileView {
     this.suppressChange = true;
     try {
       if (clear) {
+        // Reusing the leaf also reuses the scroller. Reset before any
+        // explicit destination or viewport restoration is applied.
+        if (this.contentEl) this.contentEl.scrollTop = 0;
         // A different file must not inherit history, plugin state, source
         // identity, or selection from the prior file even when the bytes are
         // coincidentally identical.
@@ -4462,7 +4526,35 @@ export class ButterEditorView extends TextFileView {
       });
       return;
     }
-    const lineRaw = (state as { line?: unknown }).line;
+    const subpath = (state as { subpath?: unknown }).subpath;
+    const cache = typeof subpath === "string" && this.file && this.app.metadataCache.getFileCache(this.file);
+    const destination = cache && typeof subpath === "string" ? resolveSubpath(cache, subpath) : null;
+    if (destination) {
+      // Use source coordinates so repeated or formatted headings are unambiguous.
+      const view = this.pmView;
+      const offset = destination.start.offset - this.frontmatter.length;
+      let target: number | undefined;
+      view.state.doc.descendants((node, pos) => {
+        if (target !== undefined) return false;
+        const range = node.attrs.sourceRange as { start: number; end: number } | null;
+        if (node.isBlock && range && range.start <= offset && offset < range.end &&
+            (destination.type !== "heading" || node.type.name === "heading")) {
+          target = pos;
+          return false;
+        }
+        return true;
+      });
+      if (target !== undefined) {
+        revealHeadingPosition(view, target);
+        const sel = Selection.near(view.state.doc.resolve(target));
+        view.dispatch(view.state.tr.setSelection(sel).scrollIntoView());
+        view.focus();
+        const element = view.nodeDOM(target);
+        if (isDomNode(element, "HTMLElement")) element.scrollIntoView({ block: "center" });
+        return;
+      }
+    }
+    const lineRaw = destination?.start.line ?? (state as { line?: unknown }).line;
     const line = typeof lineRaw === "number" ? lineRaw : undefined;
     if (line == null) return;
 

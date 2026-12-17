@@ -1481,6 +1481,17 @@ body:not(.is-mobile) .butter-editor-view .ProseMirror > .butter-heading-foldable
   color: var(--text-muted);
 }
 
+.butter-editor-view .butter-footnote-content[hidden] {
+  display: none;
+}
+
+.butter-editor-view textarea.butter-footnote-input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  resize: vertical;
+}
+
 .butter-editor-view .butter-footnote-content p {
   display: inline;
   margin: 0;

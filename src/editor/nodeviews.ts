@@ -2095,7 +2095,7 @@ export function footnoteDefView(
   getSourcePath: () => string,
   manager: NodeViewManager,
 ) {
-  return (node: PMNode): NodeView => {
+  return (node: PMNode, view: EditorView, getPos: () => number | undefined): NodeView => {
     const dom = activeWindow.createDiv();
     dom.classList.add("butter-footnote-def-view");
     dom.setAttribute("data-footnote-label", attrStr(node, "label"));
@@ -2119,12 +2119,69 @@ export function footnoteDefView(
     const comp = manager.createComponent();
     // Render the content as regular markdown, not as [^label]: syntax
     // (Obsidian's renderer doesn't show footnote definitions inline)
-    void safeMarkdownRender(app, attrStr(node, "content"), mount, getSourcePath(), comp, "inline_footnote");
+    const content = attrStr(node, "content");
+    void safeMarkdownRender(app, content, mount, getSourcePath(), comp, "inline_footnote");
+
+    // A definition is an atom. Native selection of the rendered paragraph
+    // would replace the whole definition on the first typed character.
+    let disposed = false;
+    let saveKeys: AbortController | undefined;
+    const canEdit = (e: MouseEvent) => view.editable && e.button === 0 &&
+      !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey &&
+      !(e.target as Element).closest("a,button,input,textarea");
+    mount.addEventListener("mousedown", e => {
+      if (canEdit(e)) e.preventDefault();
+    });
+    mount.addEventListener("click", e => {
+      if (!canEdit(e) || disposed || mount.hidden) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const input = dom.ownerDocument.win.createEl("textarea");
+      input.className = "butter-footnote-input";
+      input.setAttribute("aria-label", "[^" + attrStr(node, "label") + "]");
+      input.rows = Math.min(8, content.split("\n").length);
+      input.value = content;
+      mount.hidden = true;
+      mount.after(input);
+      let closed = false;
+      const finish = (save: boolean) => {
+        if (closed || disposed) return;
+        closed = true;
+        saveKeys?.abort();
+        input.remove();
+        mount.hidden = false;
+        if (!save || !view.editable || view.isDestroyed || input.value === content) return;
+        const pos = getPos();
+        if (pos === undefined || view.state.doc.nodeAt(pos) !== node) return;
+        view.dispatch(view.state.tr.setNodeAttribute(pos, "content", input.value));
+      };
+      input.addEventListener("blur", () => finish(true));
+      // Obsidian consumes Mod+S at the window before it reaches the
+      // textarea. Commit in the same event, before the queued native write.
+      saveKeys = new AbortController();
+      dom.ownerDocument.win.addEventListener("keydown", event => {
+        if (event.target !== input || event.isComposing || event.altKey || event.shiftKey ||
+            !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "s") return;
+        finish(true);
+        if (!view.isDestroyed) view.focus();
+      }, { capture: true, signal: saveKeys.signal });
+      input.addEventListener("keydown", event => {
+        event.stopPropagation();
+        if (event.isComposing || (event.key !== "Escape" &&
+            (event.key !== "Enter" || event.shiftKey))) return;
+        event.preventDefault();
+        finish(event.key === "Enter");
+        if (!view.isDestroyed) view.focus();
+      });
+      input.focus();
+      input.setSelectionRange(content.length, content.length);
+    });
 
     return {
       dom,
       stopEvent: () => true,
-      destroy() { manager.removeComponent(comp); },
+      ignoreMutation: () => true,
+      destroy() { disposed = true; saveKeys?.abort(); manager.removeComponent(comp); },
     };
   };
 }

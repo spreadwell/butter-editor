@@ -1,3 +1,4 @@
+import { isDomNode } from "../../util/dom-node";
 import { openBlockContextMenu } from "./menu";
 import { DragHandlesConfig, DragPhase, BlockHit, DragContext } from "./types";
 import {
@@ -53,7 +54,7 @@ const INLINE_TAP_TARGET_SELECTOR = [
 
 function clampHandleRailLeft(view: EditorView, desiredLeft: number): number {
   const pane = view.dom.closest(".workspace-leaf");
-  const paneLeft = pane?.instanceOf(HTMLElement)
+  const paneLeft = isDomNode(pane, "HTMLElement")
     ? pane.getBoundingClientRect().left
     : 0;
   return Math.max(desiredLeft, paneLeft);
@@ -596,7 +597,7 @@ export function dragHandlesPlugin(config: DragHandlesConfig): PMPlugin {
 
         // Plain click -> arm drag
         const blockDom = editorView.nodeDOM(blockPos);
-        if (!(blockDom?.instanceOf(HTMLElement))) return;
+        if (!(isDomNode(blockDom, "HTMLElement"))) return;
         const blockRect = blockDom.getBoundingClientRect();
 
         // Exclude the block itself from the container search - for a
@@ -941,7 +942,7 @@ export function dragHandlesPlugin(config: DragHandlesConfig): PMPlugin {
         let hit: BlockHit | null = null;
         if (onCalloutChrome) {
           const calloutDom = targetEl?.closest?.(".butter-callout-view");
-          if (calloutDom?.instanceOf(HTMLElement)) {
+          if (isDomNode(calloutDom, "HTMLElement")) {
             const rect = calloutDom.getBoundingClientRect();
             const posInfo = editorView.posAtCoords({
               left: rect.left + 5,
@@ -1028,7 +1029,7 @@ export function dragHandlesPlugin(config: DragHandlesConfig): PMPlugin {
             return;
           }
           const blockDom = editorView.nodeDOM(hit.pos);
-          if (!(blockDom?.instanceOf(HTMLElement))) {
+          if (!(isDomNode(blockDom, "HTMLElement"))) {
             removeTouchPressNativeGuard();
             return;
           }
@@ -1144,7 +1145,7 @@ export function dragHandlesPlugin(config: DragHandlesConfig): PMPlugin {
           if (!node) continue;
           draggedNodes.push(node);
           const dom = editorView.nodeDOM(pos);
-          if (dom?.instanceOf(HTMLElement)) {
+          if (isDomNode(dom, "HTMLElement")) {
             draggedDoms.push(dom);
           }
         }
@@ -1338,7 +1339,7 @@ export function dragHandlesPlugin(config: DragHandlesConfig): PMPlugin {
           alwaysLayer?.update(editorView, chromeY());
         } else if (phase.kind === "idle" && currentMode === "hover" && currentHit) {
           const dom = editorView.nodeDOM(currentHit.pos);
-          if (dom?.instanceOf(HTMLElement)) {
+          if (isDomNode(dom, "HTMLElement")) {
             const rect = dom.getBoundingClientRect();
             currentHit = { ...currentHit, rect };
             showHoverHandle(currentHit);
@@ -1453,7 +1454,7 @@ export function dragHandlesPlugin(config: DragHandlesConfig): PMPlugin {
               // margins, neighbor edits shifted layout, etc.). Re-read
               // its position so the handle stays attached to the block.
               const dom = view.nodeDOM(currentHit.pos);
-              if (dom?.instanceOf(HTMLElement)) {
+              if (isDomNode(dom, "HTMLElement")) {
                 const rect = dom.getBoundingClientRect();
                 currentHit = { ...currentHit, node, dom, rect };
                 showHoverHandle(currentHit);

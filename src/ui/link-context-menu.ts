@@ -1,3 +1,4 @@
+import { isDomNode, matchesDomType } from "../util/dom-node";
 /**
  * Unified rich context menu for link UIs - used by:
  *   • Right-click on a wikilink
@@ -411,10 +412,10 @@ export function openRichContextMenu(opts: RichMenuOptions): RichMenuHandle {
     const ownerWindow = activeDocument.defaultView;
     if (
       ownerWindow
-      && target?.instanceOf(ownerWindow.Node)
+      && matchesDomType(target, ownerWindow.Node)
       && (
         dom.contains(target)
-        || (target.instanceOf(ownerWindow.Element)
+        || (matchesDomType(target, ownerWindow.Element)
           && Boolean(target.closest(".butter-suggest-host-vault")))
       )
     ) return;
@@ -444,7 +445,7 @@ export function openRichContextMenu(opts: RichMenuOptions): RichMenuHandle {
   // Click-outside dismisses - capture phase so we beat any handlers
   // that might re-focus the editor and trigger a save side-effect.
   const onDown = (ev: MouseEvent) => {
-    if (ev.targetNode?.instanceOf(Node) && dom.contains(ev.targetNode)) return;
+    if (isDomNode(ev.targetNode, "Node") && dom.contains(ev.targetNode)) return;
     if (opts.onCancel) opts.onCancel();
     close();
   };

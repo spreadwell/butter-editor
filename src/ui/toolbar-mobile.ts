@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 /**
  * Mobile-specific toolbar rendering for Butter Editor.
  *
@@ -97,7 +98,7 @@ export function installMobileToolbarOverflowIndicators(
   const getItems = () =>
     Array.from(scrollEl.children).filter(
       (el): el is HTMLElement =>
-        el.instanceOf(HTMLElement) &&
+        isDomNode(el, "HTMLElement") &&
         (el.classList.contains("mobile-toolbar-option") ||
           el.classList.contains("mobile-toolbar-separator")) &&
         el.offsetParent !== null,
@@ -535,7 +536,7 @@ function resolveCurrentBlock(
   return {
     pos,
     node,
-    blockDom: dom?.instanceOf(HTMLElement) ? dom : undefined,
+    blockDom: isDomNode(dom, "HTMLElement") ? dom : undefined,
     serializeNode,
     selectionScope: true,
   };
@@ -669,7 +670,7 @@ function openMobileToolbarSheet(ctx: RenderCtx) {
   // bar along with it, leaving a clean stage for the sheet.
   const view = ctx.getView();
   if (view) view.dom.blur();
-  if (activeDocument.activeElement?.instanceOf(HTMLElement)) {
+  if (isDomNode(activeDocument.activeElement, "HTMLElement")) {
     activeDocument.activeElement.blur();
   }
   const layout = ctx.getLayout();
@@ -1029,7 +1030,7 @@ function renderButterMain(
       // provide the owning-view dismissal callback above.
       suppressNativeMobileToolbar();
       const active = activeDocument.activeElement;
-      if (active?.instanceOf(HTMLElement)) active.blur();
+      if (isDomNode(active, "HTMLElement")) active.blur();
     }
   });
   chrome.appendChild(hideKbBtn);

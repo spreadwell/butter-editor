@@ -1,3 +1,4 @@
+import { isDomNode } from "./util/dom-node";
 import { installEditorViewDiscovery } from "./util/editor-view-discovery";
 import { canUseBodyEditor, installActiveEditorDiscovery } from "./util/active-editor-discovery";
 import { restoreOwnedViewport } from "./util/viewport-operation";
@@ -257,7 +258,7 @@ function mappedReadingElements(
   for (const section of previewMode?.renderer?.sections ?? []) {
     const element = section.el;
     const line = section.start?.line;
-    if (!(element?.instanceOf(HTMLElement)) || !Number.isFinite(line) || (line ?? -1) < 0) {
+    if (!(isDomNode(element, "HTMLElement")) || !Number.isFinite(line) || (line ?? -1) < 0) {
       continue;
     }
     const rect = element.getBoundingClientRect();
@@ -1114,7 +1115,7 @@ export const StatusState = { statusBarHideTimer: null as number | null };
 export function refreshButterMobileBodyClass(): void {
   const active = activeDocument.activeElement;
   const inButter =
-    (active?.instanceOf(Element) && active.closest(".butter-editor-view") !== null)
+    (isDomNode(active, "Element") && active.closest(".butter-editor-view") !== null)
     || activeDocument.querySelector(".butter-mobile-toolbar-visible") !== null;
   activeDocument.body.classList.toggle("butter-mobile-active", inButter);
 }

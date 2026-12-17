@@ -1,3 +1,4 @@
+import { isDomNode } from "../../util/dom-node";
 import { Setting, setIcon, Platform } from "obsidian";
 import { ButterSettingTab, CommandActionEditModal, CommandPickerModal, SubmenuEditModal } from "../settings-tab";
 import { MAIN_TOOLBAR_BUTTON_DEFS, openMobilePresetColorSheet, createPresetColorPicker } from "../toolbar";
@@ -121,7 +122,7 @@ export function renderPresetColorsSection(this: ButterSettingTab, root: HTMLElem
       { label: tx("Mobile & Desktop"), icons: ["smartphone", "monitor"] },
     );
     const group = items.closest(".butter-setting-group");
-    if (group?.instanceOf(HTMLElement)) {
+    if (isDomNode(group, "HTMLElement")) {
       group.toggleClass("is-disabled-section", !enabled);
     }
 

@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 import type { Node as PMNode } from "prosemirror-model";
 import type { EditorView } from "prosemirror-view";
 
@@ -60,7 +61,7 @@ export class TopLevelBlockScan {
     let block: TopLevelBlock | null = null;
     const pos = this.starts[index];
     const dom = this.view.nodeDOM(pos);
-    if (dom?.instanceOf(HTMLElement)) {
+    if (isDomNode(dom, "HTMLElement")) {
       const rect = dom.getBoundingClientRect();
       if (this.visible(rect)) {
         block = { index, pos, node: this.doc.child(index), dom, rect };

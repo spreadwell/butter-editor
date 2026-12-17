@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 /**
  * Mobile drawer (butter-style only).
  *
@@ -419,7 +420,7 @@ export function openMobileDrawer(
   // to viewport bottom before the body class lands.
   window.setTimeout(() => {
     view.dom.blur();
-    if (activeDocument.activeElement?.instanceOf(HTMLElement)) {
+    if (isDomNode(activeDocument.activeElement, "HTMLElement")) {
       activeDocument.activeElement.blur();
     }
   }, 0);

@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 /**
  * Inline-atom edit UI.
  *
@@ -732,7 +733,7 @@ export function inlineAtomEditPlugin(
 
       const blurEditorIfFocused = (): void => {
         const active = ownerDocument.activeElement;
-        if (active?.instanceOf(HTMLElement) && editorView.dom.contains(active)) {
+        if (isDomNode(active, "HTMLElement") && editorView.dom.contains(active)) {
           active.blur();
         }
       };
@@ -1235,7 +1236,7 @@ export function inlineAtomEditPlugin(
           restoreEditorContentEditable();
           // Belt-and-braces: yank any orphan DOM as well.
           ownerDocument.querySelectorAll(".butter-inline-atom-edit").forEach((el) => {
-            if (el.instanceOf(HTMLElement)) el.remove();
+            if (isDomNode(el, "HTMLElement")) el.remove();
           });
         },
       };

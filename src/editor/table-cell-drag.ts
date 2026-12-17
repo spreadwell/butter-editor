@@ -1,3 +1,4 @@
+import { isDomNode } from "../util/dom-node";
 /**
  * Cell-range drag-and-drop - Sheets-style.
  *
@@ -118,7 +119,7 @@ function cellRangeViewportRect(
     tableStart + map.map[(rect.bottom - 1) * map.width + (rect.right - 1)];
   const tlDom = view.nodeDOM(tlPos);
   const brDom = view.nodeDOM(brPos);
-  if (!(tlDom?.instanceOf(HTMLElement)) || !(brDom?.instanceOf(HTMLElement)))
+  if (!(isDomNode(tlDom, "HTMLElement")) || !(isDomNode(brDom, "HTMLElement")))
     return null;
   const tl = tlDom.getBoundingClientRect();
   const br = brDom.getBoundingClientRect();
